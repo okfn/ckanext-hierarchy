@@ -76,6 +76,7 @@ def group_tree_highlight(organizations, group_tree_list):
         traverse_highlight(group, selected_names)
     return group_tree_list
 
+
 def get_allowable_parent_groups(group_id):
 
     # Get config
@@ -104,9 +105,29 @@ def get_allowable_parent_groups(group_id):
 
     return allowable_parent_groups
 
+
+def is_include_top_level_parent_group():
+
+    # Get config
+    PARENT_GROUP_SHOULD_BELONG_TO_USER = p.toolkit.asbool(
+        config.get('hierarchy.parent_group_should_belong_to_user', False))
+
+    # Include based on config
+    if not PARENT_GROUP_SHOULD_BELONG_TO_USER:
+        return True
+
+    # Include for sysadmin
+    try:
+        p.toolkit.check_access('sysadmin', {}, {})
+        return True
+    except p.toolkit.NotAuthorized:
+        pass
+
+    return False
+
+
 def is_include_children_selected(fields):
     include_children_selected = False
     if request.params.get('include_children'):
         include_children_selected = True
     return include_children_selected
-
