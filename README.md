@@ -61,6 +61,9 @@ With the extension following options could be configured:
 ```ini
 #   Allowable parent group type. The default preset setting is:
 hierarchy.parent_group_type = organization
+
+#   Allowable parent group filter by user permissions. The default preset setting is:
+hierarchy.parent_group_should_belong_to_user = False
 ```
 
 ## Compatibility
