@@ -51,10 +51,17 @@ the short name or acronym (more convenient for  display).
 }
 ```
 
-
-
 TODO:
 * make the trees prettier with JSTree
+
+## Configuration
+
+With the extension following options could be configured:
+
+```ini
+#   Allowable parent group type. The default preset setting is:
+hierarchy.parent_group_type = organization
+```
 
 ## Compatibility
 

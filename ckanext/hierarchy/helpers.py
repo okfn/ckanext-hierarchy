@@ -1,6 +1,9 @@
+import logging
 import ckan.plugins as p
 import ckan.model as model
-from ckan.common import request
+from ckan.common import config, request
+log = logging.getLogger(__name__)
+
 
 def group_tree(organizations=[], type_='organization'):
     full_tree_list = p.toolkit.get_action('group_tree')({}, {'type': type_})
@@ -74,13 +77,19 @@ def group_tree_highlight(organizations, group_tree_list):
     return group_tree_list
 
 def get_allowable_parent_groups(group_id):
+
+    # Get config
+    PARENT_GROUP_TYPE = config.get('hierarchy.parent_group_type', 'organization')
+
+    # Get group
     if group_id:
         group = model.Group.get(group_id)
         allowable_parent_groups = \
-            group.groups_allowed_to_be_its_parent(type='organization')
+            group.groups_allowed_to_be_its_parent(type=PARENT_GROUP_TYPE)
     else:
         allowable_parent_groups = model.Group.all(
-            group_type='organization')
+            group_type=PARENT_GROUP_TYPE)
+
     return allowable_parent_groups
 
 def is_include_children_selected(fields):
