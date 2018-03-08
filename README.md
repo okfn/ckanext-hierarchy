@@ -59,10 +59,12 @@ TODO:
 With the extension following options could be configured:
 
 ```ini
-#   Allowable parent group type. The default preset setting is:
+#   Group or organization type to use for building the hierarchy.
+#   Defaults to "organization"
 hierarchy.parent_group_type = organization
 
-#   Allowable parent group filter by user permissions. The default preset setting is:
+#   Only allow parent groups that the user belongs to.
+#   Defaults to False
 hierarchy.parent_group_should_belong_to_user = False
 ```
 

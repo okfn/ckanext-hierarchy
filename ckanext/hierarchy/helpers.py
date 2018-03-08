@@ -1,7 +1,7 @@
 import logging
 import ckan.plugins as p
 import ckan.model as model
-from ckan.common import config, request
+from ckan.common import c, config, request
 log = logging.getLogger(__name__)
 
 
@@ -98,7 +98,7 @@ def get_allowable_parent_groups(group_id):
         user_orgs = p.toolkit.get_action('organization_list_for_user')({}, {})
         def predicat(group):
             for user_org in user_orgs:
-                if user_org['id'] == group.id and user_org['capacity'] == 'admin':
+                if user_org['id'] == group.id:
                     return True
             return False
         allowable_parent_groups = filter(predicat, allowable_parent_groups)
@@ -117,11 +117,8 @@ def is_include_top_level_parent_group():
         return True
 
     # Include for sysadmin
-    try:
-        p.toolkit.check_access('sysadmin', {}, {})
+    if c.userobj.sysadmin:
         return True
-    except p.toolkit.NotAuthorized:
-        pass
 
     return False
 
