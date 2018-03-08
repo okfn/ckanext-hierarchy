@@ -106,7 +106,7 @@ def get_allowable_parent_groups(group_id):
     return allowable_parent_groups
 
 
-def is_include_top_level_parent_group():
+def is_top_level_parent_group_included():
 
     # Get config
     PARENT_GROUP_SHOULD_BELONG_TO_USER = p.toolkit.asbool(
