@@ -59,7 +59,7 @@ def group_tree_parents(id_, type_=None):
         parent_id = tree_node['groups'][0]['name']
         parent_node = \
             p.toolkit.get_action('organization_show')({}, {'id': parent_id})
-        return group_tree_parents(parent_id) + [parent_node]
+        return group_tree_parents(parent_id, type_=type_) + [parent_node]
     else:
         return []
 
@@ -90,12 +90,9 @@ def group_tree_highlight(organizations, group_tree_list):
     return group_tree_list
 
 
-def get_allowable_parent_groups(group_id):
-
-    # Get config
-    PARENT_GROUP_TYPE = p.toolkit.config.get('hierarchy.default_parent_group_type', 'organization')
-    USER_MUST_BE_IN_PARENT_GROUP = p.toolkit.asbool(
-        p.toolkit.config.get('hierarchy.user_must_be_in_parent_group', False))
+def get_allowable_parent_groups(group_id, type_=None):
+    if type_ is None:
+        type_ = p.toolkit.config.get('hierarchy.default_parent_group_type', 'organization')
 
     # Get groups
     if group_id:
@@ -103,10 +100,12 @@ def get_allowable_parent_groups(group_id):
         allowable_parent_groups = \
             group.groups_allowed_to_be_its_parent(type=group.type)
     else:
-        allowable_parent_groups = model.Group.all(
-            group_type=PARENT_GROUP_TYPE)
+        allowable_parent_groups = model.Group.all(group_type=type_)
 
     # Filter by user
+    USER_MUST_BE_IN_PARENT_GROUP = p.toolkit.asbool(
+        p.toolkit.config.get('hierarchy.user_must_be_in_parent_group', False)
+    )
     if USER_MUST_BE_IN_PARENT_GROUP:
         user_orgs = p.toolkit.get_action('organization_list_for_user')({}, {})
 

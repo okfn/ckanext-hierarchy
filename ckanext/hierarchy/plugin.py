@@ -171,5 +171,6 @@ class HierarchyForm(p.SingletonPlugin, DefaultOrganizationForm):
 
     def setup_template_variables(self, context, data_dict):
         group_id = data_dict.get('id')
+        type_ = data_dict.get('type')
         c.allowable_parent_groups = \
-            helpers.get_allowable_parent_groups(group_id)
+            helpers.get_allowable_parent_groups(group_id, type_)

@@ -8,7 +8,7 @@
       {% if h.is_top_level_parent_group_included() %}
         <option value="" {% if not selected_parent %} selected="selected" {% endif %}>{{ _('None - top level') }}</option>
       {% endif %}
-      {% for group in allowable_parent_groups or h.get_allowable_parent_groups(data.id) %}
+      {% for group in allowable_parent_groups or h.get_allowable_parent_groups(data.id, type_=group_type) %}
         <option value="{{ group.name }}" {% if group.name == selected_parent %}selected="selected"{% endif %}>{{ group.title }}</option>
       {% endfor %}
     </select>

@@ -3,5 +3,5 @@
 {% block basic_fields %}
   {{ super() }}
 
-  {% snippet 'scheming/form_snippets/org_hierarchy.html', data=data %}
+  {% snippet 'scheming/form_snippets/org_hierarchy.html', data=data, group_type=group_type %}
 {% endblock %}
